@@ -1,5 +1,5 @@
 from sqlmodel import SQLModel, Field
-from datetime import date, time, datetime
+from datetime import date, time, datetime,timezone
 
 
 
@@ -23,4 +23,4 @@ class ReservationCreate(SQLModel):
 # What we SAVE in the database (form fields + id + creation time)
 class Reservation(ReservationCreate, table=True):
     id: int | None = Field(default=None, primary_key=True)
-    created_at: datetime = Field(default_factory=datetime.now)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
