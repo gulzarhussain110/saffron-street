@@ -1,26 +1,24 @@
-import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router";
+
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import Reservations from "./pages/Reservations";
+import About from "./pages/About";
 
 function App() {
-  const [menu, setMenu] = useState([]);
-
-  useEffect(() => {
-    fetch("http://127.0.0.1:8000/menu")
-      .then((response) => response.json())
-      .then((data) => setMenu(data));
-  }, []);
-
   return (
-    <div>
-      <h1>Saffron Street</h1>
-      <h2>Our menu</h2>
-      <ul>
-        {menu.map((item) => (
-          <li key={item.id}>
-            {item.name} – €{item.price.toFixed(2)}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/reservations" element={<Reservations />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </main>
+    </>
   );
 }
 
