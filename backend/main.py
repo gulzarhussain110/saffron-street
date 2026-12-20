@@ -26,4 +26,4 @@ app.include_router(reservations.router)
 
 @app.get("/")
 def home():
-    return {"message": "Welcome to the Saffron Street API"}
+    return {"status:" , "Okay"}
